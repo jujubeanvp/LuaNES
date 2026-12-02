@@ -118,6 +118,7 @@ end
 -- read an addr (8 bit)
 function CPU:fetch(addr)
     --UTILS.print(string.format("%04X", addr))
+    while addr > 0xFFFF do addr = addr-0x10000 end
     return self._fetch[addr](addr)
 end
 
