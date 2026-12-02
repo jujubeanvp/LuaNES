@@ -744,7 +744,8 @@ function CPU:_bit()
 end
 
 function CPU:_cmp()
-    local data = self._a - self.data
+    local a = self._a or 0
+    local data = a - self.data
     self._p_nz = band(data, 0xff)
     self._p_c = 1 - nthBitIsSetInt(data, 8)
 end
